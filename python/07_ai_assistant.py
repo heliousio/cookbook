@@ -29,11 +29,11 @@ def has(*words: str) -> bool:
 
 
 def tenor_in(text: str) -> str | None:
-    m = re.search(r"(\d+)\s*[- ]?\s*(year|yr|y|week|wk|w|month|mo)\b", text, re.IGNORECASE)
+    # Tenors Helious names: 4w ... 52w bills, 2y ... 30y notes and bonds. Anything else is left to the API.
+    m = re.search(r"(\d+)\s*[- ]?\s*(years?|yrs?|y|weeks?|wks?|w)\b", text, re.IGNORECASE)
     if not m:
         return None
-    n, unit = m.group(1), m.group(2).lower()
-    return f"{n}{'y' if unit.startswith(('y',)) else 'w' if unit.startswith('w') else 'm'}"
+    return f"{m.group(1)}{'y' if m.group(2).lower().startswith('y') else 'w'}"
 
 
 # 1. Sentences first. Pick the endpoint by the words in the question and relay its summary.
@@ -49,16 +49,14 @@ else:
     r = run("Calendar", lambda: c.calendar(days_back=1, days_ahead=1, country="US", limit=20))
 
 if r is not None:
-    print(f"\nQ: {question}")
-    print(f"A: {r.summary}")
-    print(f"   Source: {r.source.cite_as or r.source.url}")
+    print(f"\n  That sentence, with its source, is the answer to: {question}")
+    print(f"  Cite as: {r.source.cite_as or r.source.url}")
 
 # 2. Ask Helious on the API reads the question itself and answers with the
 #    numbers and the pages. The client gives it a 120-second timeout and never
 #    re-sends it, because a question is charged when it is answered.
 ask = run("Ask Helious (Pro and Ultimate)", lambda: c.ask(question))
-if ask is not None and isinstance(ask.data, dict) and not ask.locked:
-    # summary is the first paragraph; the rest of the answer and its pages are in data.
-    for key in ("answer", "text", "sources", "pages"):
-        if key in ask.data:
-            print(f"  {key}: {str(ask.data[key])[:600]}")
+if ask is not None and isinstance(ask.data, dict) and not ask.data.get("locked"):
+    # summary is the first paragraph; the rest of the answer and its pages are in data,
+    # under keys documented at https://helious.io/developers/ (print them to see).
+    print("  data keys:", ", ".join(ask.data.keys()))

@@ -2,9 +2,8 @@
 
 Lists the tracked series, pulls one release's consensus record and the
 auction history for one tenor, and prints them as tables you can paste into
-a notebook or load into pandas. Three calls, about 2 to 3 credits a run (the
-series list is free on keyed plans). History depth follows your plan; the
-consensus record is empty on Free.
+a notebook or load into pandas. Three calls, up to 3 credits a run. History
+depth follows your plan; the consensus record is empty on Free.
 
     python 06_research_notebook.py cpi 10y
 """

@@ -25,8 +25,8 @@ def show(label: str, r: Envelope) -> None:
     print(f"\n{label}")
     print(f"  {r.summary}")
     print(f"  source: {r.source.url}")
-    if r.locked:
-        step = r.data.get("next_step") if isinstance(r.data, dict) else None
+    if isinstance(r.data, dict) and r.data.get("locked"):
+        step = r.data.get("next_step")
         print(f"  locked on this plan. {step or ''}".rstrip())
 
 
