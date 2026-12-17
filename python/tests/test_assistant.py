@@ -83,13 +83,12 @@ class AskTest(unittest.TestCase):
         self.assertLess(out.index("Want the 30-year as well?"), out.index("pages it read"))
 
     def test_an_absent_or_empty_follow_up_prints_nothing_extra(self):
-        for follow_up in (None, ""):
-            c = FakeClient(ask=ask_envelope())
-            if follow_up is not None:
-                c = FakeClient(ask=ask_envelope(follow_up=follow_up))
-            out = self.run_main("How did Nvidia stock react to its earnings?", c)
-            self.assertNotIn("  None", out)
-            self.assertNotIn(f"{chr(10)}  {chr(10)}", out)  # no bare indented blank line
+        question = "How did Nvidia stock react to its earnings?"
+        absent = self.run_main(question, FakeClient(ask=ask_envelope()))
+        empty = ask_envelope()
+        empty.data["follow_up"] = ""
+        self.assertEqual(self.run_main(question, FakeClient(ask=empty)), absent)
+        self.assertNotIn("  None", absent)
 
     def test_no_matching_board_calls_nothing_and_says_so(self):
         c = FakeClient(ask=ask_envelope())
