@@ -40,7 +40,7 @@ def explain(e: HeliousError, label: str) -> None:
         info = inner if isinstance(inner, dict) else {}
     print(f"\n{label}\n  skipped: {e.code or e.status}. {e.message[:200]}")
     for k in ("next_step", "upgrade_url", "topup_url", "resets_on", "credits_left", "candidates", "valid", "allowed"):
-        if k in info:
+        if info.get(k) not in (None, "", [], {}):
             print(f"  {k}: {info[k]}")
 
 
