@@ -3,9 +3,10 @@
 Lists the tracked series, pulls one release's consensus record, the auction
 history for one tenor, and the Treasury closes around each auction, then
 prints them as tables you can paste into a notebook or load into pandas.
-Four calls, 4 credits a run (3 when the tenor has no daily close to compare;
-a release name Helious does not know is refused and not charged). History
-depth follows your plan; the consensus record is empty on Free.
+Four calls, 3 credits a run (2 when the tenor has no daily close to compare;
+the series list is free; a release name Helious does not know is refused and
+not charged). History depth follows your plan; the consensus record is empty
+on Free.
 
     python 06_research_notebook.py cpi 10y
 """
