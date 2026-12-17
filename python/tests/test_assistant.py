@@ -51,8 +51,10 @@ class RouteTest(unittest.TestCase):
                 self.assertEqual(assistant.tenor_in(text), tenor)
 
 
-def ask_envelope(answer="First paragraph.\n\n- **A bullet** with 4.977%", sources=("https://helious.io/auctions/10-year-note",)):
+def ask_envelope(answer="First paragraph.\n\n- **A bullet** with 4.977%", sources=("https://helious.io/auctions/10-year-note",), follow_up=None):
     data = {"answer": answer, "thread_id": "t-1", "sources": list(sources), "credits_charged": 10}
+    if follow_up:
+        data["follow_up"] = follow_up
     return envelope(data, summary=answer.split("\n\n")[0])
 
 
@@ -73,6 +75,16 @@ class AskTest(unittest.TestCase):
         self.assertIn("credits charged: 10", out)
         self.assertNotIn("data keys", out)
         self.assertEqual(c.calls[0], ("auctions", {"limit": 1, "tenor": "10y"}))
+
+    def test_the_suggested_follow_up_is_printed(self):
+        c = FakeClient(rate_odds=envelope({}), ask=ask_envelope(follow_up="Which print would settle it for you?"))
+        out = self.run_main("Will the Fed hike in January?", c)
+        self.assertIn("a follow-up it suggests: Which print would settle it for you?", out)
+
+    def test_no_follow_up_line_when_there_is_none(self):
+        c = FakeClient(rate_odds=envelope({}), ask=ask_envelope())
+        out = self.run_main("Will the Fed hike in January?", c)
+        self.assertNotIn("follow-up it suggests", out)
 
     def test_no_matching_board_calls_nothing_and_says_so(self):
         c = FakeClient(ask=ask_envelope())

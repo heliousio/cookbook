@@ -9,10 +9,10 @@
 | 03 | [Macro forecast](python/03_macro_forecast.py) | What does the market already price, and where is my forecast different? | 5 | 8 | none |
 | 04 | [Alert bot](python/04_alert_bot.py) | Which print or auction just landed, and is it big enough to tell someone? | 1 a weekday, plus 1 to 4 per release time and 1 to 3 per auction close it watches, plus 1 at start: about 60 to 160 a month with the defaults (see below) | 3 a pass; on the stream, about 92 a month | none (the live stream is the Pro version of this) |
 | 05 | [Dashboard](python/05_dashboard.py) | Where do yields, the curve, the week's prints, the auctions and the regime stand, on one screen? | 5 | 7 | the cross-asset context, the rates board |
-| 06 | [Research notebook](python/06_research_notebook.py) | What happened at past prints and auctions, and what did the market do after? | 4 (3 for a tenor with no daily close) | 7 | none (history depth follows the plan; the consensus record is empty on Free) |
+| 06 | [Research notebook](python/06_research_notebook.py) | What happened at past prints and auctions, and what did the market do after? | 3 (2 for a tenor with no daily close) | 7 | none (history depth follows the plan; the consensus record is empty on Free) |
 | 07 | [AI assistant](python/07_ai_assistant.py) | What did the market, the prints, the auctions and the Fed path just do, in plain words with the source? | 1 (0 when no board matches the question), plus 10 for the Ask question | 2 | Ask Helious on the API |
 
-Credits were measured with a Pro key on 2026-12-16 from each answer's `meta.credits_charged`; a refused call is not charged. `GET /v1/build-plan?goal=<slug>` gives the recipe's current figure and the monthly cost for a cadence you name.
+Credits were measured with a Pro key on 2026-12-16 and 2026-12-17 from each answer's `meta.credits_charged`; a refused call is not charged, and the series list is free. `GET /v1/build-plan?goal=<slug>` gives the recipe's current figure and the monthly cost for a cadence you name.
 
 **Plans.** The Pro boards above (the cross-asset context, the rates board) answer 60 minutes behind on Free, Squawk and Starter keys, and with no key they answer a plan note (`data.locked`) instead of numbers, which the scripts print. Ask Helious on the API is Pro and Ultimate; below Pro it answers with a plan note and charges nothing. Ask takes at most 4 questions a minute on every plan; 07 waits out that limit once (the refusal is not charged) and never re-sends an answered question.
 
@@ -40,7 +40,7 @@ Every script prints the sentence Helious gave for each call, then the page to cr
 ```
 cd python
 python -m unittest discover -s tests -t tests     # offline: no key, no network, no credits
-python tests/live_check.py                        # with a key: every field the scripts read is still in the API (12 credits)
+python tests/live_check.py                        # with a key: every field the scripts read is still in the API (11 credits)
 ```
 
 The offline tests run each script on payloads shaped like the API's, and run the alert bot through whole simulated days on a fake clock: one alert per event, each alert linking to its own page, no old auction alerted at start-up, network and server errors survived, prints that land late still alerted, a clean stop on Ctrl-C, and the credits a day costs.

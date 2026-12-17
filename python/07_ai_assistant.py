@@ -123,6 +123,8 @@ def print_answer(r) -> None:
     for line in str(d.get("answer") or r.summary).strip().splitlines():
         print(f"  {line}")
     pages = d.get("sources") or []
+    if d.get("follow_up"):  # the question Ask suggests next, kept out of the answer itself
+        print(f"  a follow-up it suggests: {d['follow_up']}")
     print(f"  pages it read: {', '.join(pages) if pages else 'none listed'}")
     print(f"  credits charged: {d.get('credits_charged', r.meta.get('credits_charged'))}; follow up with thread_id {d.get('thread_id')}")
 

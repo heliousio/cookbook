@@ -2,7 +2,7 @@
 
 The offline tests prove the scripts handle a payload; this proves the payload
 still has that shape. Run it with a key before a release of the cookbook, and
-whenever the API changes. 12 credits a run; --ask adds one Ask Helious
+whenever the API changes. 11 credits a run (the series list is free); --ask adds one Ask Helious
 question (10 credits). Exit code 1 when a field is missing.
 
     python tests/live_check.py [--ask]
