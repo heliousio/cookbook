@@ -90,6 +90,21 @@ class AskTest(unittest.TestCase):
         self.assertEqual(self.run_main(question, FakeClient(ask=empty)), absent)
         self.assertNotIn("  None", absent)
 
+    def test_the_suggested_follow_up_is_printed(self):
+        c = FakeClient(rate_odds=envelope({}), ask=ask_envelope(follow_up="Which print would settle it for you?"))
+        out = self.run_main("Will the Fed hike in January?", c)
+        self.assertIn("a follow-up it suggests: Which print would settle it for you?", out)
+
+    def test_no_follow_up_line_when_there_is_none(self):
+        c = FakeClient(rate_odds=envelope({}), ask=ask_envelope())
+        out = self.run_main("Will the Fed hike in January?", c)
+        self.assertNotIn("follow-up it suggests", out)
+
+    def test_the_follow_up_is_printed_once(self):
+        c = FakeClient(ask=ask_envelope(follow_up="Want the 30-year as well?"))
+        out = self.run_main("How did Nvidia stock react to its earnings?", c)
+        self.assertEqual(out.count("Want the 30-year as well?"), 1)
+
     def test_no_matching_board_calls_nothing_and_says_so(self):
         c = FakeClient(ask=ask_envelope())
         out = self.run_main("How did Nvidia stock react to its earnings?", c)
